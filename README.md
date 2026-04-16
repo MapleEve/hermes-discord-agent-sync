@@ -45,3 +45,27 @@ Then follow `docs/LOCAL_INTEGRATION.md` to materialize a local dispatch config a
 The repository ships as the `hermes_discord_agent_sync` Python package for local development and testing.
 
 For local orchestration, `LocalWorkflowRunner` converts sidecar dispatch decisions into executable caller work plans such as `handle_in_project_channel`, `create_thread_in_project_channel`, `resume_existing_thread`, and `fork_existing_thread`, including `workdir_hint` where project scope is known.
+
+## Local debug runner
+
+Simulate a Discord message and print the Hermes extension decision, local workflow plan, and plugin advisory context:
+
+```bash
+python scripts/run_local_debug.py \
+  --repo-root . \
+  --channel-id dispatch \
+  --message "please handle this in proj-alpha"
+```
+
+By default the runner reads `.env.local`, then prefers `config/dispatch.local.json` and falls back to `config/dispatch.test.json`.
+Use `--thread-id` and `--parent-channel-id` to simulate thread traffic.
+
+## Project plugin verification
+
+Check whether the local project-plugin setup is ready:
+
+```bash
+python scripts/verify_project_plugin.py --repo-root .
+```
+
+This verifies `.env.local`, the resolved dispatch config, the project plugin wrapper files, and `HERMES_ENABLE_PROJECT_PLUGINS`.

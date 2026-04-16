@@ -44,6 +44,25 @@ export HERMES_ENABLE_PROJECT_PLUGINS=true
 hermes
 ```
 
+## Local helpers
+
+Debug a Discord-like message locally without starting Hermes:
+
+```bash
+python scripts/run_local_debug.py \
+  --repo-root . \
+  --channel-id dispatch \
+  --message "please handle this in proj-alpha"
+```
+
+Verify that the project-local plugin setup is ready:
+
+```bash
+python scripts/verify_project_plugin.py --repo-root .
+```
+
+The verifier checks `.env.local`, `config/dispatch.local.json` (or fallback config), the plugin wrapper files, and `HERMES_ENABLE_PROJECT_PLUGINS`.
+
 ## Current behavior
 
 The project plugin uses `pre_llm_call` to run the local workflow runner and inject routing/workspace context.
