@@ -1,7 +1,13 @@
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
+
+PLUGIN_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = PLUGIN_DIR.parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from hermes_discord_agent_sync.hermes_extension import HermesDiscordProjectExtension
 from hermes_discord_agent_sync.integration_types import HermesMessage, HermesMessageContext
@@ -15,7 +21,7 @@ _render_plan_context = render_plan_context
 
 def _build_extension() -> HermesDiscordProjectExtension | None:
     try:
-        extension, _ = load_local_extension(Path('.'))
+        extension, _ = load_local_extension(PROJECT_ROOT)
     except Exception:
         return None
     return extension
@@ -54,7 +60,6 @@ def _extract_thread_id(**kwargs: Any) -> str | None:
     return None
 
 
-
 def pre_llm_call(**kwargs: Any):
     ext = _get_extension()
     if ext is None:
@@ -69,11 +74,17 @@ def pre_llm_call(**kwargs: Any):
     context = HermesMessageContext(channel_id=str(channel_id or ''), thread_id=thread_id)
     message = HermesMessage(message_id='plugin-pre-llm', content=user_message, author_id=str(kwargs.get('sender_id') or ''))
 
-    # Keep extension decision available for direct Hermes-facing consumers.
     _ = ext.decide_extension_action(message, context)
 
     runner = build_local_workflow_runner(ext)
-    plan = runner.plan(DispatchRequest(channel_id=str(channel_id or ''), author_id=str(kwargs.get('sender_id') or ''), message=user_message, thread_id=thread_id))
+    plan = runner.plan(
+        DispatchRequest(
+            channel_id=str(channel_id or ''),
+            author_id=str(kwargs.get('sender_id') or ''),
+            message=user_message,
+            thread_id=thread_id,
+        )
+    )
     rendered = _render_plan_context(plan)
     if not rendered:
         return None
