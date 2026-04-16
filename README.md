@@ -43,3 +43,5 @@ python -m pytest -q
 Then follow `docs/LOCAL_INTEGRATION.md` to materialize a local dispatch config and wire the package into a Hermes-native Discord test flow.
 
 The repository ships as the `hermes_discord_agent_sync` Python package for local development and testing.
+
+For local orchestration, `LocalWorkflowRunner` converts sidecar dispatch decisions into executable caller work plans such as `handle_in_project_channel`, `create_thread_in_project_channel`, `resume_existing_thread`, and `fork_existing_thread`, including `workdir_hint` where project scope is known.

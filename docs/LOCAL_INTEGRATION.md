@@ -65,6 +65,8 @@ At the Hermes seam, the native Discord handler should call:
 - `HermesDiscordProjectExtension.decide_extension_action(...)`
 - `HermesDiscordProjectExtension.plan_thread_workflow(...)`
 - `HermesDiscordProjectExtension.get_project_dir_for_thread(...)`
+- `LocalWorkflowRunner.plan(...)` when a local caller wants an explicit executable work plan from `DispatchRequest`
+- `plan_from_extension_decision(...)` when a local caller wants to normalize Hermes extension advice into the same work-plan shape
 
 ## Notes
 
