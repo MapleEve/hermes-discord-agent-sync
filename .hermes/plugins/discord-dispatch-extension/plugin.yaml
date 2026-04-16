@@ -1,0 +1,7 @@
+name: discord-dispatch-extension
+version: "0.1.0"
+description: Hermes project plugin for Discord dispatch/project-thread routing helpers
+provides_hooks:
+  - pre_llm_call
+  - on_session_start
+  - on_session_end
