@@ -14,6 +14,7 @@ Implemented so far:
 - Hermes integration seam types and extension facade
 - Route B sidecar registry and decision service
 - project channel modeled as a scoped workbench (direct chat + new/resume/fork child sessions)
+- workdir hint resolution from project scope and thread bindings
 
 Near-term build order:
 1. Wire this package into Hermes native Discord handling

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Optional
 
 from .binding_store import ThreadBindingRecord
@@ -35,6 +36,7 @@ class HermesExtensionDecision:
     binding: Optional[ThreadBindingRecord] = None
     dispatch: Optional[DispatchDecision] = None
     clarification_matches: list[ProjectChannelBinding] = field(default_factory=list)
+    workdir_hint: Optional[Path] = None
 
     @classmethod
     def ignore(

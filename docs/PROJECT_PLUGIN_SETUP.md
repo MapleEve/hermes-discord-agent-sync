@@ -49,6 +49,12 @@ hermes
 The project plugin currently uses `pre_llm_call` to inject routing/workspace context.
 It does not replace Hermes native Discord handling.
 
+Current workdir strategy:
+- dispatch -> resolved project channel provides a `workdir_hint`
+- project channel scoped chat uses the bound project scope
+- thread resume uses the bound thread/project `workdir_hint`
+- later Hermes/tool integration should map this hint to actual `workdir` selection
+
 ## Production note
 
 This is the non-invasive path. It is suitable when you want Hermes-native Discord ownership and do not want to maintain a Hermes fork.

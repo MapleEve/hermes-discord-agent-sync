@@ -18,6 +18,7 @@ from .config_models import DispatchConfig, ProjectChannelBinding
 from .dispatch_router import DispatchRouter
 from .integration_types import HermesExtensionDecision, HermesMessage, HermesMessageContext
 from .thread_service import ThreadWorkflowDecision, ThreadWorkflowService
+from .workdir_strategy import resolve_workdir_hint
 
 
 class HermesDiscordProjectExtension:
@@ -52,7 +53,9 @@ class HermesDiscordProjectExtension:
             binding = self.lookup_thread_binding(context.thread_id)
             if binding is None:
                 return HermesExtensionDecision.ignore(reason='thread_binding_not_found')
-            return HermesExtensionDecision.resume_thread(reason='thread_binding_found', binding=binding)
+            decision = HermesExtensionDecision.resume_thread(reason='thread_binding_found', binding=binding)
+            decision.workdir_hint = resolve_workdir_hint(thread_binding=binding)
+            return decision
 
         if str(context.channel_id) != self.config.dispatch_channel_id:
             return HermesExtensionDecision.ignore(reason='channel_not_handled')
@@ -70,12 +73,14 @@ class HermesDiscordProjectExtension:
                 clarification_matches=dispatch.matches,
             )
 
-        return HermesExtensionDecision.create_thread(
+        decision = HermesExtensionDecision.create_thread(
             reason=dispatch.reason,
             task_title=task_title or self._default_task_title(message.content),
             project=dispatch.project,
             dispatch=dispatch,
         )
+        decision.workdir_hint = resolve_workdir_hint(project=dispatch.project)
+        return decision
 
     def create_thread_binding(
         self,

@@ -104,6 +104,7 @@ def test_decide_extension_action_creates_thread_from_dispatch_message(tmp_path: 
     assert decision.reason == 'matched_project_key'
     assert decision.project == alpha
     assert decision.task_title == 'Investigate flaky test'
+    assert decision.workdir_hint == tmp_path / 'alpha'
 
 
 def test_decide_extension_action_resumes_bound_thread_and_exposes_project_dir_lookup(tmp_path: Path) -> None:
@@ -127,6 +128,7 @@ def test_decide_extension_action_resumes_bound_thread_and_exposes_project_dir_lo
     assert decision.should_resume_thread is True
     assert decision.reason == 'thread_binding_found'
     assert decision.binding == binding
+    assert decision.workdir_hint == tmp_path / 'alpha'
 
 
 def test_decide_extension_action_ignores_unbound_thread_messages(tmp_path: Path) -> None:
