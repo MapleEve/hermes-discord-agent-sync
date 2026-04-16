@@ -1,0 +1,21 @@
+{
+  "dispatch_channel_id": "123456789012345678",
+  "prompt_on_ambiguous_project": true,
+  "default_project_key": "alpha",
+  "project_channels": [
+    {
+      "channel_id": "234567890123456789",
+      "project_key": "alpha",
+      "project_dir": "/srv/workspaces/alpha",
+      "channel_name": "proj-alpha",
+      "category_id": "345678901234567890"
+    },
+    {
+      "channel_id": "234567890123456790",
+      "project_key": "beta",
+      "project_dir": "/srv/workspaces/beta",
+      "channel_name": "proj-beta",
+      "category_id": "345678901234567890"
+    }
+  ]
+}

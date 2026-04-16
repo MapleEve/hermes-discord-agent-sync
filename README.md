@@ -8,3 +8,38 @@ Planned scope:
 - Claude Code dispatch via channel/thread workflow
 - Codex integration as a worker/sync layer where needed
 - Project/session routing design for Discord channel -> thread -> workspace flow
+
+## Local development
+
+Requirements:
+- Python 3.11+
+
+Create a virtual environment and install the project in editable mode:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .[dev]
+```
+
+## Running tests
+
+Run the test suite from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+## Local integration review
+
+For local Hermes/Discord review:
+
+```bash
+cp .env.example .env.local
+python -m pytest -q
+```
+
+Then follow `docs/LOCAL_INTEGRATION.md` to materialize a local dispatch config and wire the package into a Hermes-native Discord test flow.
+
+The repository ships as the `hermes_discord_agent_sync` Python package for local development and testing.

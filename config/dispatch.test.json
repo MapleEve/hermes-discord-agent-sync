@@ -1,0 +1,21 @@
+{
+  "dispatch_channel_id": "${DISPATCH_CHANNEL_ID}",
+  "prompt_on_ambiguous_project": true,
+  "default_project_key": "alpha",
+  "project_channels": [
+    {
+      "channel_id": "${PROJECT_ALPHA_CHANNEL_ID}",
+      "project_key": "alpha",
+      "project_dir": "/tmp/hermes-workspaces/alpha",
+      "channel_name": "proj-alpha",
+      "category_id": "${PROJECT_CATEGORY_ID}"
+    },
+    {
+      "channel_id": "${PROJECT_BETA_CHANNEL_ID}",
+      "project_key": "beta",
+      "project_dir": "/tmp/hermes-workspaces/beta",
+      "channel_name": "proj-beta",
+      "category_id": "${PROJECT_CATEGORY_ID}"
+    }
+  ]
+}

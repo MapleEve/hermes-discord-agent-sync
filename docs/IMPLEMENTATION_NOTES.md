@@ -5,9 +5,16 @@ Current direction:
 - Add a small extension layer for dispatch routing and thread/project bindings
 - Keep references local-only and untracked
 
+Implemented so far:
+- package scaffolding with pytest
+- dispatch/project config models and JSON loader
+- binding persistence with tests
+- routing logic with ambiguity handling
+- thread workflow service for create/resume decisions
+- Hermes integration seam types and extension facade
+
 Near-term build order:
-1. Config loader for dispatch + project channel bindings
-2. Binding store for thread -> project/session metadata
-3. Dispatch routing logic
-4. Hermes integration seam (native gateway hook or sidecar helper)
-5. Tests for project resolution and binding persistence
+1. Wire this package into Hermes native Discord handling
+2. Add project_dir -> workdir injection strategy
+3. Add operator-friendly clarification/resume UX
+4. Add optional worker orchestration policies for Codex / Claude Code / Cowork

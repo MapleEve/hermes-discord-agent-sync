@@ -4,8 +4,13 @@ references/
 # Python cache
 __pycache__/
 *.pyc
+*.egg-info/
+build/
 
 # Local env
 .env
+.env.local
 .venv/
 venv/
+.local/
+config/dispatch.local.json

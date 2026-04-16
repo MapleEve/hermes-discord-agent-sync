@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
+from json import JSONDecodeError
 from pathlib import Path
 from typing import Optional
 
@@ -24,7 +25,19 @@ class BindingStore:
     def load_all(self) -> dict[str, ThreadBindingRecord]:
         if not self.path.exists():
             return {}
-        data = json.loads(self.path.read_text(encoding='utf-8'))
+
+        raw_payload = self.path.read_text(encoding='utf-8').strip()
+        if not raw_payload:
+            return {}
+
+        try:
+            data = json.loads(raw_payload)
+        except JSONDecodeError as exc:
+            raise ValueError(f'Binding store at {self.path} contains invalid JSON') from exc
+
+        if not isinstance(data, dict):
+            raise ValueError(f'Binding store at {self.path} must contain a JSON object')
+
         return {k: ThreadBindingRecord(**v) for k, v in data.items()}
 
     def save_all(self, records: dict[str, ThreadBindingRecord]) -> None:
