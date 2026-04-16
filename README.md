@@ -40,7 +40,9 @@ cp .env.example .env.local
 python -m pytest -q
 ```
 
-Then follow `docs/LOCAL_INTEGRATION.md` to materialize a local dispatch config and wire the package into a Hermes-native Discord test flow.
+Then follow:
+- `docs/LOCAL_INTEGRATION.md` for local materialization and runner usage
+- `docs/CONFIG_MODEL.md` for the config split between env and project/channel bindings
 
 The repository ships as the `hermes_discord_agent_sync` Python package for local development and testing.
 

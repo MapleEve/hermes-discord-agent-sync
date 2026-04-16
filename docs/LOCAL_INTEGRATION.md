@@ -7,6 +7,7 @@ This project is a Hermes-first extension layer. For local integration review, ke
 - `.env.example` — local secret/config template
 - `config/dispatch.test.json` — local routing template
 - `docs/HERMES_INTEGRATION.md` — production integration intent
+- `docs/CONFIG_MODEL.md` — what belongs in env vs structured project config
 
 ## Recommended local setup
 

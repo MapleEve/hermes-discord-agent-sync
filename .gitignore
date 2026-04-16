@@ -1,16 +1,21 @@
 # Local reference material - keep for development, never commit
 references/
 
-# Python cache
+# Python cache / local OS junk
 __pycache__/
 *.pyc
 *.egg-info/
 build/
+.DS_Store
 
-# Local env
+# Local env / runtime state
 .env
 .env.local
 .venv/
 venv/
 .local/
 config/dispatch.local.json
+
+# Intermediate docs / working notes
+docs/audits/
+docs/plans/

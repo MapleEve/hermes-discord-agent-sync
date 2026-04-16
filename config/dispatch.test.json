@@ -1,21 +1,21 @@
 {
-  "dispatch_channel_id": "${DISPATCH_CHANNEL_ID}",
+  "dispatch_channel_id": "123456789012345678",
   "prompt_on_ambiguous_project": true,
-  "default_project_key": "alpha",
+  "default_project_key": null,
   "project_channels": [
     {
-      "channel_id": "${PROJECT_ALPHA_CHANNEL_ID}",
+      "channel_id": "234567890123456789",
       "project_key": "alpha",
       "project_dir": "/tmp/hermes-workspaces/alpha",
       "channel_name": "proj-alpha",
-      "category_id": "${PROJECT_CATEGORY_ID}"
+      "category_id": "345678901234567890"
     },
     {
-      "channel_id": "${PROJECT_BETA_CHANNEL_ID}",
+      "channel_id": "234567890123456790",
       "project_key": "beta",
       "project_dir": "/tmp/hermes-workspaces/beta",
       "channel_name": "proj-beta",
-      "category_id": "${PROJECT_CATEGORY_ID}"
+      "category_id": "345678901234567890"
     }
   ]
 }
