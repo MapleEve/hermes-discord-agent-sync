@@ -2,7 +2,8 @@
 
 ## Confirmed model
 
-- Project = Discord channel or forum
+- Dispatch channel = global intake/dispatch surface
+- Project channel/forum = scoped project workbench
 - Task/session = Discord thread
 - Hermes native gateway remains the real bot/session owner
 - This project provides metadata binding and orchestration support
@@ -46,13 +47,15 @@ Therefore Route B uses a sidecar/controller for stronger automation while keepin
 
 ## Data model
 
-### Project
+### Project channel / forum workbench
 - project_key
 - parent_channel_id
 - channel_name
 - category_id
 - project_dir
 - worker_policy (optional)
+- direct_chat_scope = fixed to this project only
+- supports new / resume / fork actions for child sessions
 
 ### Thread session binding
 - thread_id
@@ -101,16 +104,27 @@ List project channel bindings.
 
 ## Operator workflow
 
-### Create new task
+### Create new task from dispatch channel
 1. User posts in dispatch channel
 2. Hermes plugin infers project or asks for clarification
 3. Sidecar resolves create_thread decision
-4. Hermes native thread creation happens in project channel
+4. Hermes native thread creation happens in the selected project channel
 5. Plugin/sidecar stores binding
 6. Subsequent thread messages inherit project_dir
 
-### Resume task
-1. User posts in dispatch channel or inside existing thread
+### Project-channel direct chat
+1. User posts directly in a project channel
+2. Sidecar treats the message as scoped project chat by default
+3. The request stays within the bound project_dir / project scope
+
+### New / resume / fork inside project channel
+Within a project channel, users may:
+- create a new child session (`/new ...`)
+- resume an existing child session (`/resume <thread-id>`)
+- fork an existing child session (`/fork <thread-id> ...`)
+
+### Resume task inside existing thread
+1. User posts inside an existing thread
 2. Sidecar finds existing binding
 3. Hermes resumes in thread context
 

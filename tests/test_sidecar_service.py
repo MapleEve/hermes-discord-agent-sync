@@ -44,3 +44,37 @@ def test_sidecar_resolves_clarify_when_ambiguous(tmp_path: Path) -> None:
     result = service.resolve_dispatch(DispatchRequest(channel_id='dispatch', author_id='u1', message='alpha beta both maybe'))
     assert result.action == 'clarify'
     assert result.candidate_projects == ['alpha', 'beta']
+
+
+def test_sidecar_treats_project_channel_as_scoped_direct_chat(tmp_path: Path) -> None:
+    service = make_service(tmp_path)
+    result = service.resolve_dispatch(DispatchRequest(channel_id='11', author_id='u1', message='look at current project structure'))
+    assert result.action == 'project_chat'
+    assert result.project_key == 'alpha'
+    assert result.parent_channel_id == '11'
+
+
+def test_sidecar_can_start_new_session_from_project_channel(tmp_path: Path) -> None:
+    service = make_service(tmp_path)
+    result = service.resolve_dispatch(DispatchRequest(channel_id='11', author_id='u1', message='/new implement login page'))
+    assert result.action == 'create_thread'
+    assert result.project_key == 'alpha'
+    assert result.parent_channel_id == '11'
+
+
+def test_sidecar_can_resume_session_from_project_channel(tmp_path: Path) -> None:
+    service = make_service(tmp_path)
+    service.binding_store.put(ThreadBindingRecord(thread_id='thread-123', parent_channel_id='11', project_key='alpha', project_dir=str(tmp_path / 'alpha'), task_title='Existing task'))
+    result = service.resolve_dispatch(DispatchRequest(channel_id='11', author_id='u1', message='/resume thread-123'))
+    assert result.action == 'resume_thread'
+    assert result.candidate_threads == ['thread-123']
+
+
+def test_sidecar_can_fork_session_from_project_channel(tmp_path: Path) -> None:
+    service = make_service(tmp_path)
+    service.binding_store.put(ThreadBindingRecord(thread_id='thread-123', parent_channel_id='11', project_key='alpha', project_dir=str(tmp_path / 'alpha'), task_title='Existing task'))
+    result = service.resolve_dispatch(DispatchRequest(channel_id='11', author_id='u1', message='/fork thread-123 new idea'))
+    assert result.action == 'fork_thread'
+    assert result.project_key == 'alpha'
+    assert result.parent_channel_id == '11'
+    assert result.candidate_threads == ['thread-123']

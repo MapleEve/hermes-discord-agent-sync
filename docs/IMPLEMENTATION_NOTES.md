@@ -12,6 +12,8 @@ Implemented so far:
 - routing logic with ambiguity handling
 - thread workflow service for create/resume decisions
 - Hermes integration seam types and extension facade
+- Route B sidecar registry and decision service
+- project channel modeled as a scoped workbench (direct chat + new/resume/fork child sessions)
 
 Near-term build order:
 1. Wire this package into Hermes native Discord handling

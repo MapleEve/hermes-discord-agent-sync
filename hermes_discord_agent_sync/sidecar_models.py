@@ -21,3 +21,5 @@ class DispatchResponse:
     task_title: Optional[str] = None
     candidate_projects: list[str] = field(default_factory=list)
     candidate_threads: list[str] = field(default_factory=list)
+    scope_project_dir: Optional[str] = None
+    forked_from_thread_id: Optional[str] = None
