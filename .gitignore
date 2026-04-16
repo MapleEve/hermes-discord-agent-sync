@@ -1,0 +1,11 @@
+# Local reference material - keep for development, never commit
+references/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local env
+.env
+.venv/
+venv/

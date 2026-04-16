@@ -6,17 +6,7 @@ Determine what should stay Hermes-native versus what should be implemented as a 
 
 ## Audit baseline
 
-Local references copied into this repo:
-
-- `references/hermes-current/discord.py`
-- `references/hermes-current/session.py`
-- `references/hermes-current/base.py`
-- `references/hermes-current/run.py`
-- `references/kitchengun/discord_hermes_bot.py`
-- `references/kitchengun/discord_task_flow.py`
-- `references/kitchengun/orchestrator.py`
-- `references/kitchengun/agent_pool.py`
-- `references/kitchengun/hermes_bridge.py`
+This audit is based on the current Hermes Discord/session implementation and one external orchestration reference implementation used only for internal comparison.
 
 ## Hermes-native capabilities confirmed
 
